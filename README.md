@@ -20,10 +20,12 @@ Desenvolvido originalmente para a disciplina de Mineração de Dados, o propósi
 - **Linguagem:** Python (Jupyter Notebooks)
 
 ## Estrutura do Projeto
-- `01_bronze_ingestion.ipynb`: Ingestão de dados brutos (CSV) sem tratamento para a camada Bronze.
-- `02_silver_transfomation.ipynb`: Limpeza, padronização, junção de fontes e geração de tabelas dimensões e fatos na camada Silver.
-- `03_gold.ipynb`: Aplicação de regras de negócio, cálculo de KPIs e geração das tabelas agregadas finais na camada Gold.
-- `Trabalho de conclusão - Rhian Mendes Souza.pdf`: Documentação acadêmica original do projeto.
+- `src/notebooks/01_bronze_ingestion.ipynb`: Ingestão de dados brutos (CSV) sem tratamento para a camada Bronze.
+- `src/notebooks/02_silver_transfomation.ipynb`: Limpeza, padronização, junção de fontes e geração de tabelas dimensões e fatos na camada Silver.
+- `src/notebooks/03_gold.ipynb`: Aplicação de regras de negócio, cálculo de KPIs e geração das tabelas agregadas finais na camada Gold.
+- `docs/Trabalho de conclusão - Rhian Mendes Souza.pdf`: Documentação acadêmica original do projeto.
+- `data/raw/`: Diretório destinado ao armazenamento dos arquivos CSV brutos extraídos.
+- `dashboards/`: Diretório destinado ao armazenamento do arquivo Power BI (`.pbix`).
 
 ## Arquitetura
 A solução utiliza a **Arquitetura Medallion** construída no Databricks:
@@ -44,13 +46,13 @@ O pipeline ingere arquivos estáticos no formato CSV:
 
 ## Configuração
 1. Configure um Volume no Databricks com o caminho: `/Volumes/workspace/nba_lakehouse_bronze/raw/`.
-2. Faça o upload manual de todos os arquivos CSV originais para este diretório.
+2. Faça o upload manual de todos os arquivos CSV originais para este diretório. (Você pode usar o diretório `data/raw/` como staging local).
 
 ## Uso
-1. **Camada Bronze:** Execute o notebook `01_bronze_ingestion.ipynb` para carregar os arquivos CSV brutos para as tabelas Delta iniciais.
-2. **Camada Silver:** Execute o notebook `02_silver_transfomation.ipynb` para processar e estruturar as tabelas em dimensões e fatos limpos.
-3. **Camada Gold:** Execute o notebook `03_gold.ipynb` para aplicar a lógica de negócio e gerar as métricas de ranqueamento.
-4. **Visualização:** Com o Power BI, conecte-se ao seu workspace do Databricks e importe as tabelas geradas na camada Gold. (Nota: O arquivo do painel original, referenciado na documentação anterior como `NBA_Fantasy_Draft.pbix`, deve ser fornecido por você ou recriado a partir destas tabelas).
+1. **Camada Bronze:** Execute o notebook `src/notebooks/01_bronze_ingestion.ipynb` para carregar os arquivos CSV brutos para as tabelas Delta iniciais.
+2. **Camada Silver:** Execute o notebook `src/notebooks/02_silver_transfomation.ipynb` para processar e estruturar as tabelas em dimensões e fatos limpos.
+3. **Camada Gold:** Execute o notebook `src/notebooks/03_gold.ipynb` para aplicar a lógica de negócio e gerar as métricas de ranqueamento.
+4. **Visualização:** Com o Power BI, conecte-se ao seu workspace do Databricks e importe as tabelas geradas na camada Gold. (Nota: O arquivo do painel original, referenciado na documentação anterior como `NBA_Fantasy_Draft.pbix`, deve ser fornecido por você ou recriado a partir destas tabelas e colocado no diretório `dashboards/`).
 
 ## Regras de Negócio e KPIs
 - **`Fantasy_Score_Projected`**: Pontuação de projeção baseada em fórmula com pesos customizados: `(PTS*1) + (TRB*1.2) + (AST*1.5) + (STL*3) + (BLK*3) - (TOV*1)`. Usada para ranquear o valor interno de cada jogador no sistema.
@@ -58,4 +60,4 @@ O pipeline ingere arquivos estáticos no formato CSV:
 
 ## Limitações Conhecidas
 - O pipeline atualmente exige atualização via inserção manual de arquivos estáticos no Databricks Volume.
-- O arquivo visual do Power BI (`.pbix`) e os arquivos de dados CSV não se encontram presentes no repositório.
+- O arquivo visual do Power BI (`.pbix`) e os arquivos de dados CSV originais não se encontram presentes no repositório.
